@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andri Studio | Pricelist & Pemesanan Lagu Profesional</title>
+
+    <!-- Memuat Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Memuat Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Konfigurasi Tailwind untuk menggunakan font Inter sebagai default -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-violet-500 selection:text-white overflow-x-hidden pb-24 md:pb-10">
+
+    <!-- Latar Belakang Efek Cahaya Ambient (Dekoratif) -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[90vw] max-w-3xl h-80 bg-violet-600/20 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 -right-24 w-72 h-72 bg-fuchsia-600/15 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 -left-24 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Navigasi Atas (Sticky Header) -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-zinc-950/80 border-b border-zinc-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+            <!-- Logo / Nama Studio -->
+            <a href="#top" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 via-fuchsia-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-violet-500/25">
+                    <!-- Ikon Gelombang Musik SVG -->
+                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span id="brand-name-header" class="block text-sm sm:text-base font-extrabold tracking-tight text-white leading-none">ANDRI STUDIO</span>
+                    <span class="block text-[11px] text-zinc-400 font-medium mt-0.5">Official Music Order</span>
+                </div>
+            </a>
+
+            <!-- Menu Navigasi Desktop -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-400">
+                <a href="#pricelist" class="hover:text-white transition-colors">Paket Lagu</a>
+                <a href="#addons" class="hover:text-white transition-colors">Foto Sampul & Kata-kata</a>
+                <a href="#order-form" class="hover:text-white transition-colors">Form Order</a>
+                <a href="#cara-order" class="hover:text-white transition-colors">Cara Order</a>
+            </nav>
+
+            <!-- Status Open Order & Tombol CTA -->
+            <div class="flex items-center gap-2.5">
+                <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Open Order
+                </span>
+                <a href="#order-form" class="px-4 py-2 rounded-xl bg-white text-zinc-950 hover:bg-zinc-200 active:scale-95 transition-all text-xs sm:text-sm font-bold shadow-md">
+                    Order Sekarang
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <!-- BAGIAN HERO (Dioptimalkan untuk Pengunjung dari Bio TikTok) -->
+        <section class="pt-10 pb-12 sm:pt-16 sm:pb-16 text-center">
+            <!-- Lencana Profil TikTok -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 shadow-lg mb-6">
+                <svg class="w-4 h-4 text-fuchsia-400" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                </svg>
+                <span id="tiktok-handle-display" class="text-xs sm:text-sm font-semibold text-zinc-200">@username_tiktok_kamu</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span class="text-[11px] font-medium text-emerald-400">Fast Response</span>
+            </div>
+
+            <!-- Judul Utama -->
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white max-w-4xl mx-auto leading-[1.12]">
+                Pesan Musik & Lagu Custom
+                <span class="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-300 bg-clip-text text-transparent">Kualitas Studio Profesional</span>
+            </h1>
+
+            <!-- Deskripsi Singkat -->
+            <p class="mt-4 sm:mt-6 text-sm sm:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+                Buat musik eksklusif, sound FYP TikTok, request foto sampul estetik, hingga kata-kata TikTok yang siap mencuri perhatian. Pilih paket sesuai kebutuhanmu dan langsung proses order tanpa ribet.
+            </p>
+
+            <!-- Tombol Aksi Utama -->
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <a href="#pricelist" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 active:scale-95 transition-all text-white font-bold text-sm sm:text-base shadow-xl shadow-violet-600/25 flex items-center justify-center gap-2">
+                    <span>Lihat Pricelist Paket</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </a>
+                <a href="#addons" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700/80 active:scale-95 transition-all text-zinc-100 font-semibold text-sm sm:text-base flex items-center justify-center gap-2">
+                    <span>Req Foto Sampul & Kata-kata</span>
+                </a>
+            </div>
+
+            <!-- Keunggulan Singkat (Trust Bar) -->
+            <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto">
+                <div class="p-3.5 rounded-2xl bg-zinc-900/60 border border-zinc-800/80 flex items-center gap-3 text-left">
+                    <div class="w-9 h-9 rounded-xl bg-violet-500/15 text-violet-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-white">Audio HD Jernih</p>
+                        <p class="text-[11px] text-zinc-400">Mixing & Mastering Pro</p>
+                    </div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-zinc-900/60 border border-zinc-800/80 flex items-center gap-3 text-left">
+                    <div class="w-9 h-9 rounded-xl bg-fuchsia-500/15 text-fuchsia-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-white">Siap FYP TikTok</p>
+                        <p class="text-[11px] text-zinc-400">Beat & Hook Catchy</p>
+                    </div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-zinc-900/60 border border-zinc-800/80 flex items-center gap-3 text-left">
+                    <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-white">Proses Cepat</p>
+                        <p class="text-[11px] text-zinc-400">Tepat Waktu & Rapi</p>
+                    </div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-zinc-900/60 border border-zinc-800/80 flex items-center gap-3 text-left">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-xs sm:text-sm font-bold text-white">100% Amanah</p>
+                        <p class="text-[11px] text-zinc-400">Konsultasi & Revisi</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 1: PRICELIST PAKET PEMESANAN LAGU -->
+        <section id="pricelist" class="py-10 sm:py-14 scroll-mt-20">
+            <div class="text-center mb-10">
+                <span class="inline-block px-3 py-1 rounded-full bg-violet-500/15 border border-violet-500/30 text-violet-300 text-xs font-bold uppercase tracking-wider mb-3">
+                    Pricelist Resmi
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                    Paket Pemesanan Lagu
+                </h2>
+                <p class="mt-2.5 text-sm sm:text-base text-zinc-400 max-w-xl mx-auto">
+                    Klik <strong class="text-zinc-200">Pilih Paket</strong> pada pilihan di bawah ini untuk langsung menghitung estimasi dan mengisi form order.
+                </p>
+            </div>
+
+            <!-- Grid 5 Kartu Paket Lagu -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+
+                <!-- PAKET 1: BB SIMPLE 200K -->
+                <article id="card-bb_simple" data-package-card="bb_simple" class="relative flex flex-col justify-between p-6 rounded-3xl bg-zinc-900/80 border border-zinc-800 hover:border-emerald-500/60 transition-all duration-300 shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-xl bg-emerald-500/15 text-emerald-300 text-xs font-bold tracking-wide">01 • BB SIMPLE</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white">Paket BB Simple</h3>
+                        <p class="text-xs text-zinc-400 mt-1">Request lagu BB simpel & hemat</p>
+
+                        <div class="mt-5 pb-5 border-b border-zinc-800">
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-sm font-semibold text-emerald-300">Rp</span>
+                                <span class="text-4xl font-black text-white tracking-tight">200K</span>
+                            </div>
+                            <p class="text-[11px] text-zinc-500 mt-1">Rp 200.000 / 1 Lagu</p>
+                        </div>
+
+                        <ul class="mt-5 space-y-3 text-xs sm:text-sm text-zinc-300">
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Request lagu BB aransemen simple</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Audio rapi & siap pakai konten</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>File MP3 Kualitas Tinggi</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Cocok untuk sound cepat TikTok</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="selectPackage('bb_simple')" class="mt-7 w-full py-3 px-4 rounded-2xl bg-zinc-800 hover:bg-emerald-600 text-white font-bold text-sm transition-all active:scale-95 border border-zinc-700 hover:border-emerald-500">
+                        Pilih BB Simple
+                    </button>
+                </article>
+
+                <!-- PAKET 2: REGULER 300K -->
+                <article id="card-reguler" data-package-card="reguler" class="relative flex flex-col justify-between p-6 rounded-3xl bg-zinc-900/80 border border-zinc-800 hover:border-zinc-600 transition-all duration-300 shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-xl bg-zinc-800 text-zinc-300 text-xs font-bold tracking-wide">02 • REGULER</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white">Paket Reguler</h3>
+                        <p class="text-xs text-zinc-400 mt-1">Cocok untuk konten harian & pemula</p>
+
+                        <div class="mt-5 pb-5 border-b border-zinc-800">
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-sm font-semibold text-zinc-400">Rp</span>
+                                <span class="text-4xl font-black text-white tracking-tight">300K</span>
+                            </div>
+                            <p class="text-[11px] text-zinc-500 mt-1">Rp 300.000 / 1 Lagu</p>
+                        </div>
+
+                        <ul class="mt-5 space-y-3 text-xs sm:text-sm text-zinc-300">
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-violet-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Produksi musik standar profesional</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-violet-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Mixing bersih & jernih</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-violet-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>File MP3 Kualitas Tinggi (320kbps)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-violet-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Antrean reguler & 1x revisi ringan</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="selectPackage('reguler')" class="mt-7 w-full py-3 px-4 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-sm transition-all active:scale-95 border border-zinc-700">
+                        Pilih Reguler
+                    </button>
+                </article>
+
+                <!-- PAKET 3: VVIP 500K (TERLARIS) -->
+                <article id="card-vvip" data-package-card="vvip" class="relative flex flex-col justify-between p-6 rounded-3xl bg-gradient-to-b from-violet-950/60 via-zinc-900/95 to-zinc-900 border-2 border-violet-500 shadow-2xl shadow-violet-600/20 transition-all duration-300">
+                    <!-- Badge Paling Populer -->
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
+                        <span class="px-3.5 py-1 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white text-[11px] font-extrabold uppercase tracking-wider shadow-lg whitespace-nowrap">
+                            Paling Laris
+                        </span>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-4 mt-1">
+                            <span class="px-3 py-1 rounded-xl bg-violet-500/20 text-violet-300 text-xs font-bold tracking-wide">03 • VVIP</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white">Paket VVIP</h3>
+                        <p class="text-xs text-zinc-400 mt-1">Pilihan favorit kreator & sound viral</p>
+
+                        <div class="mt-5 pb-5 border-b border-zinc-800">
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-sm font-semibold text-violet-300">Rp</span>
+                                <span class="text-4xl font-black text-white tracking-tight">500K</span>
+                            </div>
+                            <p class="text-[11px] text-zinc-400 mt-1">Rp 500.000 / 1 Lagu</p>
+                        </div>
+
+                        <ul class="mt-5 space-y-3 text-xs sm:text-sm text-zinc-200">
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-fuchsia-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Aransemen lebih detail & kompleks</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-fuchsia-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Full Mixing & Mastering Pro</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-fuchsia-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Format WAV Studio + MP3 HD</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-fuchsia-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Antrean prioritas & 2x revisi</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="selectPackage('vvip')" class="mt-7 w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-bold text-sm transition-all active:scale-95 shadow-lg shadow-violet-600/25">
+                        Pilih VVIP
+                    </button>
+                </article>
+
+                <!-- PAKET 4: EXC 700K -->
+                <article id="card-exc" data-package-card="exc" class="relative flex flex-col justify-between p-6 rounded-3xl bg-zinc-900/80 border border-zinc-800 hover:border-cyan-500/60 transition-all duration-300 shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-xl bg-cyan-500/15 text-cyan-300 text-xs font-bold tracking-wide">04 • EXC</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white">Paket EXC</h3>
+                        <p class="text-xs text-zinc-400 mt-1">Exclusive custom & detail maksimal</p>
+
+                        <div class="mt-5 pb-5 border-b border-zinc-800">
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-sm font-semibold text-cyan-300">Rp</span>
+                                <span class="text-4xl font-black text-white tracking-tight">700K</span>
+                            </div>
+                            <p class="text-[11px] text-zinc-500 mt-1">Rp 700.000 / 1 Lagu</p>
+                        </div>
+
+                        <ul class="mt-5 space-y-3 text-xs sm:text-sm text-zinc-300">
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Full Custom Exclusive sesuai referensi</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Mastering standar rilis platform digital</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>File WAV + MP3 + Versi Cut TikTok</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Prioritas tinggi & hingga 3x revisi</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="selectPackage('exc')" class="mt-7 w-full py-3 px-4 rounded-2xl bg-zinc-800 hover:bg-cyan-600 text-white font-bold text-sm transition-all active:scale-95 border border-zinc-700 hover:border-cyan-500">
+                        Pilih EXC
+                    </button>
+                </article>
+
+                <!-- PAKET 5: EXP 900K -->
+                <article id="card-exp" data-package-card="exp" class="relative flex flex-col justify-between p-6 rounded-3xl bg-gradient-to-b from-amber-500/10 via-zinc-900/90 to-zinc-900 border border-amber-500/40 hover:border-amber-400 transition-all duration-300 shadow-lg">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-xl bg-amber-500/15 text-amber-300 text-xs font-bold tracking-wide">05 • EXP</span>
+                            <span class="text-[11px] font-bold text-amber-400">VIP Express</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white">Paket EXP</h3>
+                        <p class="text-xs text-zinc-400 mt-1">Kualitas tertinggi & pengerjaan ekspres</p>
+
+                        <div class="mt-5 pb-5 border-b border-zinc-800">
+                            <div class="flex items-baseline gap-1">
+                                <span class="text-sm font-semibold text-amber-300">Rp</span>
+                                <span class="text-4xl font-black text-white tracking-tight">900K</span>
+                            </div>
+                            <p class="text-[11px] text-zinc-500 mt-1">Rp 900.000 / 1 Lagu</p>
+                        </div>
+
+                        <ul class="mt-5 space-y-3 text-xs sm:text-sm text-zinc-200">
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Antrean #1 Super Express (Fast Track)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Full Exclusive Rights & Stems Track</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Master WAV 24-bit + MP3 + Hook TikTok</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Konsultasi intensif & revisi prioritas</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button type="button" onclick="selectPackage('exp')" class="mt-7 w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-zinc-950 font-extrabold text-sm transition-all active:scale-95 shadow-lg shadow-amber-500/20">
+                        Pilih EXP
+                    </button>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- BAGIAN 2: LAYANAN REQUEST FOTO SAMPUL & KATA-KATA TIKTOK -->
+        <section id="addons" class="py-10 sm:py-14 scroll-mt-20">
+            <div class="rounded-3xl bg-zinc-900/70 border border-zinc-800 p-6 sm:p-10 shadow-2xl">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-fuchsia-500/15 border border-fuchsia-500/30 text-fuchsia-300 text-xs font-bold uppercase tracking-wider mb-3">
+                            Layanan Request Tambahan / Satuan
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                            Req Foto Sampul & Kata-Kata TikTok
+                        </h2>
+                        <p class="mt-2 text-sm text-zinc-400 max-w-2xl">
+                            Bisa dipesan bersamaan dengan paket lagu, ataupun <strong class="text-zinc-200">dipesan terpisah (satuan)</strong>. Harga mulai <strong class="text-white">50K – 100K</strong> per item tergantung tingkat detail request.
+                        </p>
+                    </div>
+                    <div class="shrink-0">
+                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-zinc-950 border border-zinc-800 text-xs font-semibold text-zinc-300">
+                            <span class="w-2 h-2 rounded-full bg-fuchsia-400"></span>
+                            Harga Satuan: 50K – 100K
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Grid 2 Layanan Request -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                    <!-- ADD-ON 1: REQ FOTO SAMPUL -->
+                    <div id="addon-card-cover" class="p-5 sm:p-6 rounded-2xl bg-zinc-950/90 border border-zinc-800 transition-all">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-500/20 to-violet-500/20 border border-fuchsia-500/30 flex items-center justify-center text-fuchsia-400 shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-white">Req Foto Sampul</h3>
+                                    <p class="text-xs text-zinc-400 mt-1">Cover art lagu / foto profil sound TikTok estetik, resolusi HD siap upload.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pilihan Tier Harga 50K - 100K -->
+                        <div class="mt-5 pt-4 border-t border-zinc-800/80">
+                            <label class="block text-xs font-semibold text-zinc-400 mb-2.5">Pilih Kualitas Desain (Per 1 Foto):</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="setAddonOption('cover', 0)" data-cover-tier="0" class="cover-tier-btn py-2 px-2 rounded-xl text-xs font-bold border border-violet-500 bg-violet-500/20 text-white transition-all">
+                                    Tidak Pesan
+                                </button>
+                                <button type="button" onclick="setAddonOption('cover', 50000)" data-cover-tier="50000" class="cover-tier-btn py-2 px-2 rounded-xl text-xs font-bold border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-600 transition-all">
+                                    Basic • 50K
+                                </button>
+                                <button type="button" onclick="setAddonOption('cover', 100000)" data-cover-tier="100000" class="cover-tier-btn py-2 px-2 rounded-xl text-xs font-bold border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-600 transition-all">
+                                    Pro • 100K
+                                </button>
+                            </div>
+
+                            <!-- Kontrol Jumlah Item (Muncul saat dipilih) -->
+                            <div id="cover-qty-wrap" class="hidden mt-4 flex items-center justify-between bg-zinc-900/90 px-3.5 py-2.5 rounded-xl border border-zinc-800">
+                                <span class="text-xs font-medium text-zinc-300">Jumlah Foto Sampul:</span>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" onclick="changeAddonQty('cover', -1)" class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-bold flex items-center justify-center active:scale-95">-</button>
+                                    <span id="cover-qty-val" class="text-sm font-extrabold text-white w-5 text-center">1</span>
+                                    <button type="button" onclick="changeAddonQty('cover', 1)" class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-bold flex items-center justify-center active:scale-95">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ADD-ON 2: REQ KATA-KATA TIKTOK -->
+                    <div id="addon-card-quotes" class="p-5 sm:p-6 rounded-2xl bg-zinc-950/90 border border-zinc-800 transition-all">
+                        <div class="flex items-start justify-between gap-4">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-white">Req Kata-Kata TikTok</h3>
+                                    <p class="text-xs text-zinc-400 mt-1">Request kata-kata / quotes FYP, caption, atau teks visual estetik untuk konten TikTok.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pilihan Tier Harga 50K - 100K -->
+                        <div class="mt-5 pt-4 border-t border-zinc-800/80">
+                            <label class="block text-xs font-semibold text-zinc-400 mb-2.5">Pilih Paket Kata-Kata (Per 1 Request):</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="setAddonOption('quotes', 0)" data-quotes-tier="0" class="quotes-tier-btn py-2 px-2 rounded-xl text-xs font-bold border border-violet-500 bg-violet-500/20 text-white transition-all">
+                                    Tidak Pesan
+                                </button>
+                                <button type="button" onclick="setAddonOption('quotes', 50000)" data-quotes-tier="50000" class="quotes-tier-btn py-2 px-2 rounded-xl text-xs font-bold border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-600 transition-all">
+                                    Basic • 50K
+                                </button>
+                                <button type="button" onclick="setAddonOption('quotes', 100000)" data-quotes-tier="100000" class="quotes-tier-btn py-2 px-2 rounded-xl text-xs font-bold border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-600 transition-all">
+                                    Pro • 100K
+                                </button>
+                            </div>
+
+                            <!-- Kontrol Jumlah Item (Muncul saat dipilih) -->
+                            <div id="quotes-qty-wrap" class="hidden mt-4 flex items-center justify-between bg-zinc-900/90 px-3.5 py-2.5 rounded-xl border border-zinc-800">
+                                <span class="text-xs font-medium text-zinc-300">Jumlah Request Kata-Kata:</span>
+                                <div class="flex items-center gap-3">
+                                    <button type="button" onclick="changeAddonQty('quotes', -1)" class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-bold flex items-center justify-center active:scale-95">-</button>
+                                    <span id="quotes-qty-val" class="text-sm font-extrabold text-white w-5 text-center">1</span>
+                                    <button type="button" onclick="changeAddonQty('quotes', 1)" class="w-8 h-8 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-bold flex items-center justify-center active:scale-95">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 3: FORMULIR PEMESANAN LANGSUNG (CHECKOUT) -->
+        <section id="order-form" class="py-10 sm:py-14 scroll-mt-20">
+            <div class="text-center mb-10">
+                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3">
+                    Direct Order
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                    Formulir Pemesanan Langsung
+                </h2>
+                <p class="mt-2.5 text-sm sm:text-base text-zinc-400 max-w-xl mx-auto">
+                    Lengkapi detail pesananmu di bawah ini, lalu kirim otomatis ke WhatsApp kami untuk konfirmasi & proses pengerjaan.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                <!-- Kolom Kiri: Input Form Pemesan -->
+                <form id="music-order-form" onsubmit="handleOrderSubmit(event)" class="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-zinc-900/80 border border-zinc-800 shadow-2xl space-y-5">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Nama Pemesan -->
+                        <div>
+                            <label for="customer-name" class="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-2">
+                                Nama Pemesan <span class="text-rose-400">*</span>
+                            </label>
+                            <input type="text" id="customer-name" required placeholder="Contoh: Andri Putra"
+                                class="w-full px-4 py-3 rounded-2xl bg-zinc-950 border border-zinc-800 focus:border-violet-500 focus:outline-none text-sm text-white placeholder-zinc-500 transition-colors">
+                        </div>
+
+                        <!-- Username TikTok -->
+                        <div>
+                            <label for="customer-tiktok" class="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-2">
+                                Username TikTok <span class="text-rose-400">*</span>
+                            </label>
+                            <input type="text" id="customer-tiktok" required placeholder="Contoh: @andriputra"
+                                class="w-full px-4 py-3 rounded-2xl bg-zinc-950 border border-zinc-800 focus:border-violet-500 focus:outline-none text-sm text-white placeholder-zinc-500 transition-colors">
+                        </div>
+                    </div>
+
+                    <!-- Pilihan Paket Lagu (Sinkron dengan Kartu Pricelist) -->
+                    <div>
+                        <label for="package-select" class="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-2">
+                            Pilihan Paket Lagu
+                        </label>
+                        <select id="package-select" onchange="selectPackage(this.value, false)"
+                            class="w-full px-4 py-3 rounded-2xl bg-zinc-950 border border-zinc-800 focus:border-violet-500 focus:outline-none text-sm text-white transition-colors">
+                            <option value="none">-- Tidak Pesan Lagu (Hanya Foto Sampul / Kata-kata) --</option>
+                            <option value="bb_simple">1. BB SIMPLE — Rp 200.000 (200K)</option>
+                            <option value="reguler">2. REGULER — Rp 300.000 (300K)</option>
+                            <option value="vvip" selected>3. VVIP — Rp 500.000 (500K) ★ Terlaris</option>
+                            <option value="exc">4. EXC (Exclusive) — Rp 700.000 (700K)</option>
+                            <option value="exp">5. EXP (Express VIP) — Rp 900.000 (900K)</option>
+                        </select>
+                    </div>
+
+                    <!-- Pilihan Genre / Nuansa Cepat -->
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-2">
+                            Genre / Nuansa Musik (Opsional)
+                        </label>
+                        <div class="flex flex-wrap gap-2" id="genre-chips">
+                            <button type="button" onclick="toggleGenreChip(this, 'DJ / Jedag-Jedug')" class="genre-chip px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:border-violet-500 transition-all">DJ / Jedag-Jedug</button>
+                            <button type="button" onclick="toggleGenreChip(this, 'Pop Punk')" class="genre-chip px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:border-violet-500 transition-all">Pop Punk</button>
+                            <button type="button" onclick="toggleGenreChip(this, 'Hipdut')" class="genre-chip px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:border-violet-500 transition-all">Hipdut</button>
+                            <button type="button" onclick="toggleGenreChip(this, 'Dut Remix')" class="genre-chip px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:border-violet-500 transition-all">Dut Remix</button>
+                            <button type="button" onclick="toggleGenreChip(this, 'Downbeat')" class="genre-chip px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:border-violet-500 transition-all">Downbeat</button>
+                            <button type="button" onclick="toggleGenreChip(this, 'Hip-Hop / Trap')" class="genre-chip px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:border-violet-500 transition-all">Hip-Hop / Trap</button>
+                            <button type="button" onclick="toggleGenreChip(this, 'Remix TikTok')" class="genre-chip px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:border-violet-500 transition-all">Remix TikTok</button>
+                            <button type="button" onclick="toggleGenreChip(this, 'Custom Lainnya')" class="genre-chip px-3.5 py-2 rounded-xl text-xs font-semibold bg-zinc-950 border border-zinc-800 text-zinc-300 hover:border-violet-500 transition-all">Custom Lainnya</button>
+                        </div>
+                    </div>
+
+                    <!-- Link Referensi Lagu / Video -->
+                    <div>
+                        <label for="reference-link" class="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-2">
+                            Judul / Link Referensi TikTok / YouTube (Opsional)
+                        </label>
+                        <input type="text" id="reference-link" placeholder="Tempel link referensi atau judul lagu acuan..."
+                            class="w-full px-4 py-3 rounded-2xl bg-zinc-950 border border-zinc-800 focus:border-violet-500 focus:outline-none text-sm text-white placeholder-zinc-500 transition-colors">
+                    </div>
+
+                    <!-- Catatan Request Detail -->
+                    <div>
+                        <label for="order-notes" class="block text-xs font-bold text-zinc-300 uppercase tracking-wider mb-2">
+                            Detail Request (Konsep Lagu / Foto Sampul / Kata-Kata TikTok)
+                        </label>
+                        <textarea id="order-notes" rows="4" placeholder="Tuliskan detail keinginanmu di sini. Contoh: Tempo agak cepat untuk sound jedag-jedug, foto sampul nuansa gelap neon, atau tulis kata-kata TikTok yang ingin dibuat..."
+                            class="w-full px-4 py-3 rounded-2xl bg-zinc-950 border border-zinc-800 focus:border-violet-500 focus:outline-none text-sm text-white placeholder-zinc-500 transition-colors resize-y"></textarea>
+                    </div>
+
+                    <!-- Pesan Error Validasi (Tersembunyi secara default) -->
+                    <div id="form-error-box" class="hidden p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-semibold">
+                        Harap pilih minimal 1 paket lagu atau layanan tambahan sebelum mengirim pesanan.
+                    </div>
+
+                    <!-- Tombol Aksi Submit -->
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                        <button type="submit" class="flex-1 py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 active:scale-[0.98] transition-all text-zinc-950 font-extrabold text-sm sm:text-base shadow-xl shadow-emerald-500/20 flex items-center justify-center gap-2.5">
+                            <!-- Ikon WhatsApp SVG -->
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                            </svg>
+                            <span>Kirim Order via WhatsApp</span>
+                        </button>
+
+                        <button type="button" onclick="copyOrderText()" class="py-4 px-5 rounded-2xl bg-zinc-800 hover:bg-zinc-700 active:scale-[0.98] transition-all text-zinc-100 font-bold text-sm border border-zinc-700 flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                            <span>Salin Format</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Kolom Kanan: Ringkasan Pesanan Real-Time -->
+                <aside class="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-zinc-900 to-zinc-950 border border-zinc-800 shadow-2xl lg:sticky lg:top-24">
+                    <div class="flex items-center justify-between pb-4 border-b border-zinc-800">
+                        <h3 class="text-lg font-extrabold text-white">Ringkasan Pesanan</h3>
+                        <span class="px-2.5 py-1 rounded-lg bg-violet-500/15 text-violet-300 text-[11px] font-bold">Live Total</span>
+                    </div>
+
+                    <!-- Daftar Item Terpilih -->
+                    <div id="summary-items" class="py-5 space-y-3.5 text-sm border-b border-zinc-800 min-h-[110px]">
+                        <!-- Diisi otomatis oleh JavaScript -->
+                    </div>
+
+                    <!-- Total Harga -->
+                    <div class="py-5 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Estimasi Total</p>
+                            <p class="text-[11px] text-zinc-500 mt-0.5">Pembayaran dikonfirmasi via WA</p>
+                        </div>
+                        <div class="text-right">
+                            <p id="summary-total" class="text-2xl sm:text-3xl font-black text-white tracking-tight">Rp 500.000</p>
+                        </div>
+                    </div>
+
+                    <!-- Metode Pembayaran -->
+                    <div class="p-4 rounded-2xl bg-zinc-900/90 border border-zinc-800/80">
+                        <p class="text-[11px] font-bold text-zinc-400 uppercase tracking-wider mb-2.5">Metode Pembayaran Tersedia</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-950 border border-zinc-800 text-xs font-semibold text-zinc-300">QRIS All Payment</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-950 border border-zinc-800 text-xs font-semibold text-zinc-300">DANA</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-950 border border-zinc-800 text-xs font-semibold text-zinc-300">OVO / GoPay</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-950 border border-zinc-800 text-xs font-semibold text-zinc-300">Transfer Bank</span>
+                        </div>
+                    </div>
+
+                    <p class="mt-4 text-[11px] text-zinc-500 leading-relaxed text-center">
+                        Dengan menekan tombol kirim, format pesanan rapi akan otomatis terbuka di WhatsApp admin kami.
+                    </p>
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- BAGIAN 4: ALUR CARA ORDER & FAQ SINGKAT -->
+        <section id="cara-order" class="py-10 sm:py-14 scroll-mt-20">
+            <div class="text-center mb-10">
+                <span class="inline-block px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs font-bold uppercase tracking-wider mb-3">
+                    Proses Transparan
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                    Cara Pemesanan Mudah
+                </h2>
+            </div>
+
+            <!-- 4 Langkah Pemesanan -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+                <div class="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-violet-500/20 text-violet-300 font-black text-sm mb-3">1</span>
+                    <h3 class="text-sm font-bold text-white">Pilih Paket & Request</h3>
+                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Pilih paket lagu (BB Simple / Reguler / VVIP / EXC / EXP) serta tambahan foto sampul atau kata-kata TikTok.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-fuchsia-500/20 text-fuchsia-300 font-black text-sm mb-3">2</span>
+                    <h3 class="text-sm font-bold text-white">Kirim Form ke WhatsApp</h3>
+                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Isi nama, akun TikTok, dan referensi lagumu, lalu klik tombol WhatsApp untuk konfirmasi antrean.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-300 font-black text-sm mb-3">3</span>
+                    <h3 class="text-sm font-bold text-white">Pembayaran & Produksi</h3>
+                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Lakukan pembayaran sesuai rincian. Tim kami langsung mengerjakan lagumu sesuai prioritas paket.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-zinc-900/60 border border-zinc-800">
+                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-300 font-black text-sm mb-3">4</span>
+                    <h3 class="text-sm font-bold text-white">Preview & File HD</h3>
+                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Cek hasil preview, ajukan revisi jika perlu, lalu terima file audio master HD siap upload ke TikTok!</p>
+                </div>
+            </div>
+
+            <!-- Accordion FAQ -->
+            <div class="max-w-3xl mx-auto space-y-3">
+                <h3 class="text-lg font-extrabold text-white text-center mb-4">Pertanyaan yang Sering Ditanyakan</h3>
+
+                <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800 overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4">
+                        <span class="text-sm font-bold text-white">Apa perbedaan utama paket BB Simple, Reguler, VVIP, EXC, dan EXP?</span>
+                        <svg class="faq-icon w-5 h-5 text-zinc-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                        Bisa banget! Cukup pilih opsi <strong class="text-zinc-200">"Tidak Pesan Lagu"</strong> pada dropdown paket lagu, lalu aktifkan pilihan Req Foto Sampul atau Req Kata-Kata TikTok (50K–100K) yang kamu mau.
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800 overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4">
+                        <span class="text-sm font-bold text-white">Apa perbedaan utama paket Reguler, VVIP, EXC, dan EXP?</span>
+                        <svg class="faq-icon w-5 h-5 text-zinc-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                        Semakin tinggi paketnya, semakin detail aransemen, kualitas mastering, jatah revisi, serta kecepatan prioritas antrean pengerjaan. Paket <strong class="text-zinc-200">EXP (900K)</strong> mendapatkan jalur super ekspres & file master terlengkap.
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-zinc-900/70 border border-zinc-800 overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4">
+                        <span class="text-sm font-bold text-white">Bagaimana cara pengiriman file hasil akhirnya?</span>
+                        <svg class="faq-icon w-5 h-5 text-zinc-400 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                        File hasil akhir (MP3/WAV/Foto HD) akan dikirim langsung melalui dokumen WhatsApp atau tautan Google Drive agar kualitas audio dan gambar tetap 100% jernih tanpa kompresi.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-900 mt-10 py-8 px-4 sm:px-6 text-center">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-zinc-500">
+                &copy; <span id="current-year">2026</span> <span id="brand-name-footer" class="text-zinc-300 font-semibold">ANDRI STUDIO</span>. All rights reserved.
+            </p>
+            <!-- Tombol Pengaturan Cepat untuk Pemilik Website -->
+            <button type="button" onclick="openSettingsModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-[11px] font-semibold text-zinc-400 hover:text-zinc-200 transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span>Atur No. WA & Profil Studio</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- Sticky Bottom Bar Khusus Mobile (Memudahkan Checkout Pengunjung TikTok) -->
+    <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-zinc-950/95 backdrop-blur-xl border-t border-zinc-800 px-4 py-3 shadow-2xl">
+        <div class="flex items-center justify-between gap-3">
+            <div>
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400">Estimasi Total</span>
+                <span id="mobile-bar-total" class="block text-lg font-black text-white leading-tight">Rp 500.000</span>
+            </div>
+            <a href="#order-form" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white font-extrabold text-xs shadow-lg shadow-violet-600/25 active:scale-95 transition-transform">
+                Lanjut Order
+            </a>
+        </div>
+    </div>
+
+    <!-- Modal Pengaturan Nomor WA & Nama Studio (Untuk Pemilik Website) -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="w-full max-w-md rounded-3xl bg-zinc-900 border border-zinc-800 p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-extrabold text-white">Pengaturan Profil & WhatsApp</h3>
+                <button type="button" onclick="closeSettingsModal()" class="p-1.5 rounded-xl bg-zinc-800 text-zinc-400 hover:text-white">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <p class="text-xs text-zinc-400 mb-4 leading-relaxed">
+                Ubah data di bawah ini untuk uji coba langsung, atau edit variabel <code class="text-violet-300">STUDIO_CONFIG</code> di bagian atas kode JavaScript agar tersimpan permanen saat di-upload ke hosting.
+            </p>
+            <div class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-zinc-300 mb-1.5">Nomor WhatsApp Admin (Awali 62)</label>
+                    <input type="text" id="setting-wa" placeholder="6283843438329" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-violet-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-zinc-300 mb-1.5">Nama Brand / Studio</label>
+                    <input type="text" id="setting-brand" placeholder="ANDRI STUDIO" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-violet-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-zinc-300 mb-1.5">Username TikTok Kamu</label>
+                    <input type="text" id="setting-tiktok" placeholder="@username_tiktok_kamu" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-violet-500 focus:outline-none">
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end gap-2.5">
+                <button type="button" onclick="closeSettingsModal()" class="px-4 py-2.5 rounded-xl bg-zinc-800 text-zinc-300 text-xs font-bold hover:bg-zinc-700">Batal</button>
+                <button type="button" onclick="saveStudioSettings()" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold">Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifikasi Toast Melayang (Pengganti alert) -->
+    <div id="toast-notification" class="fixed top-20 right-4 z-50 max-w-xs w-[calc(100vw-2rem)] pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+        <div class="px-4 py-3 rounded-2xl bg-zinc-900 border border-violet-500/50 shadow-2xl flex items-center gap-3">
+            <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <p id="toast-message" class="text-xs font-semibold text-white">Berhasil!</p>
+        </div>
+    </div>
+
+    <!-- SKRIP INTERAKTIVITAS & KALKULATOR ORDER -->
+    <script>
+        /**
+         * =====================================================================
+         * KONFIGURASI UTAMA PEMILIK WEBSITE (EDIT DI SINI SEBELUM UPLOAD)
+         * =====================================================================
+         */
+        const STUDIO_CONFIG = {
+            whatsappNumber: "6283843438329",      // Nomor WA resmi Andri Studio (083843438329 dalam format internasional 62)
+            brandName: "ANDRI STUDIO",            // Nama studio / brand musik
+            tiktokHandle: "@username_tiktok_kamu" // Ganti dengan username TikTok kamu
+        };
+
+        /**
+         * Daftar Paket Pemesanan Lagu sesuai Pricelist
+         */
+        const PACKAGES = {
+            none: { name: "Tanpa Paket Lagu", price: 0 },
+            bb_simple: { name: "Paket Lagu BB SIMPLE", price: 200000 },
+            reguler: { name: "Paket Lagu REGULER", price: 300000 },
+            vvip: { name: "Paket Lagu VVIP", price: 500000 },
+            exc: { name: "Paket Lagu EXC (Exclusive)", price: 700000 },
+            exp: { name: "Paket Lagu EXP (Express VIP)", price: 900000 }
+        };
+// ... existing code ... -->
